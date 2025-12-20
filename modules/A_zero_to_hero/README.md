@@ -46,6 +46,9 @@ Dive into Python for more complex automation, data processing, and system intera
 *   [Concurrency Basics 10](./python-basics/concurrency_basics_10.py)
 *   [Docker SDK Automation 11](./python-basics/docker_sdk_automation_11.py)
 
+For FAANG interview prep, use the `python-basics/FAANG_INTERVIEW_GUIDE.md` guide and
+the `*_faang.py` variants in `python-basics/`.
+
 ## 4. Go Introduction
 An essential introduction to Go for high-performance tooling and microservices.
 
