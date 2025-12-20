@@ -297,14 +297,6 @@ nav:
     - Terraform VPC: practice_examples/terraform-vpc/README.md
     - Terraform VPC Peering: practice_examples/terraform-vpc-peering/README.md
   
-  - FAANG Upgrade:
-    - Complete: FAANG_COMPLETE.md
-    - Progress: FAANG_PROGRESS.md
-    - Code Standards: FAANG_CODE_STANDARDS.md
-    - Upgrade Report: FAANG_UPGRADE_REPORT.md
-    - Quick Index: FAANG_INDEX.md
-    - Upgrade Summary: FAANG_UPGRADE_SUMMARY.md
-  
   - Best Practices:
     - Production Guide: PRODUCTION_GUIDE.md
     - Security Baseline: SECURITY.md
