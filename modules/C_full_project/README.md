@@ -1,6 +1,50 @@
 # Module C – Full DevOps Project (Production-Grade)
 
-Enterprise-ready end-to-end DevOps project demonstrating best practices for containerization, infrastructure as code, and Kubernetes deployment.
+This module presents a meticulously engineered, enterprise-ready, end-to-end DevOps project, exemplifying best practices for containerization, infrastructure as code (IaC), and robust Kubernetes deployment. It serves as a blueprint for architecting and implementing scalable, secure, and maintainable cloud-native applications, aligned with the rigorous standards of leading technology companies.
+
+## Table of Contents
+
+1.  [Project Overview](#project-overview)
+2.  [Architecture](#architecture)
+3.  [Features](#features)
+    *   [Application (app.py)](#application-apppy)
+    *   [Docker (Dockerfile)](#docker-dockerfile)
+    *   [Terraform (main.tf)](#terraform-maintf)
+    *   [Kubernetes (k8s/)](#kubernetes-k8s)
+4.  [Quick Start](#quick-start)
+    *   [Prerequisites](#prerequisites)
+    *   [Local Development](#local-development)
+    *   [Docker Build & Run](#docker-build--run)
+    *   [Kubernetes Deployment](#kubernetes-deployment)
+    *   [Terraform Infrastructure](#terraform-infrastructure)
+5.  [CI/CD Pipeline](#cicd-pipeline)
+6.  [Security Best Practices](#security-best-practices)
+    *   [Container Security](#container-security)
+    *   [Kubernetes Security](#kubernetes-security)
+    *   [Infrastructure Security](#infrastructure-security)
+7.  [Monitoring & Observability](#monitoring--observability)
+    *   [Application Metrics](#application-metrics)
+    *   [Kubernetes Monitoring](#kubernetes-monitoring)
+    *   [Logs](#logs)
+8.  [Testing](#testing)
+9.  [Troubleshooting](#troubleshooting)
+    *   [Container Issues](#container-issues)
+    *   [Kubernetes Issues](#kubernetes-issues)
+    *   [Terraform Issues](#terraform-issues)
+10. [Production Checklist](#production-checklist)
+11. [Performance Optimization](#performance-optimization)
+    *   [Application](#application-1)
+    *   [Container](#container)
+    *   [Kubernetes](#kubernetes)
+12. [Cost Optimization](#cost-optimization)
+13. [Compliance & Governance](#compliance--governance)
+14. [Next Steps](#next-steps-1)
+15. [References](#references)
+
+---
+
+## 1. Project Overview
+This project demonstrates a fully functional, production-grade web application deployed on Kubernetes, managed by Terraform, and continuously integrated/deployed via GitHub Actions. It encapsulates key DevOps principles, from secure coding to resilient infrastructure.
 
 ## Architecture
 
@@ -32,8 +76,8 @@ Enterprise-ready end-to-end DevOps project demonstrating best practices for cont
 └── DEPLOY.md             # Step-by-step deploy
 
 Related Labs for practice:
-- Observability stack wiring: `practice_examples/observability-stack/`
-- K8s hardening: `practice_examples/k8s-hardening/`
+- [Observability stack wiring](../../practice_examples/observability-stack/)
+- [K8s hardening](../../practice_examples/k8s-hardening/)
 
 ## Features
 
@@ -327,12 +371,12 @@ terraform refresh
 
 ## Next Steps
 
-1. **Add observability**: Integrate Prometheus, Grafana, Jaeger
-2. **Implement GitOps**: Use ArgoCD or Flux
-3. **Add service mesh**: Istio or Linkerd for advanced traffic management
-4. **Enhance security**: Add OPA policies, Falco runtime security
-5. **Multi-region**: Deploy across regions for HA
-6. **Chaos engineering**: Test resilience with Chaos Mesh
+1.  **Enhanced Observability**: Integrate comprehensive monitoring, logging, and tracing solutions (e.g., Prometheus, Grafana, Jaeger) to provide deep insights into system health and performance.
+2.  **Advanced GitOps Implementation**: Transition to a full GitOps workflow using tools like ArgoCD or Flux for declarative, automated cluster management and application delivery.
+3.  **Service Mesh Integration**: Introduce a service mesh (e.g., Istio, Linkerd) for advanced traffic management, policy enforcement, and enhanced security between microservices.
+4.  **Strengthened Security Posture**: Implement advanced security measures such as OPA policies for admission control and Falco for runtime security monitoring.
+5.  **Multi-Region Disaster Recovery**: Design and implement a multi-region deployment strategy to ensure high availability and disaster recovery capabilities.
+6.  **Chaos Engineering**: Introduce chaos engineering practices with tools like Chaos Mesh to proactively test system resilience and identify weaknesses.
 
 ## References
 

@@ -1,36 +1,27 @@
-# Module F: Brownfield Scenarios (Archived)
+# Module F: Brownfield Scenarios (ARCHIVED)
 
-> Canonical brownfield/state-refactor content now lives in `modules/F_state_refactoring/` (AWS-only, import + `terraform state mv` drills). This module remains for reference/legacy scenarios only; treat it as optional reading.
+> **Important Notice:** The canonical content for brownfield and state refactoring scenarios has been migrated. Please refer to [Module F: State Refactoring](./F_state_refactoring/) for current and updated drills focusing on AWS-specific `terraform import` and `terraform state mv` operations. This module is retained solely for historical reference and legacy scenarios; its content should be considered optional reading.
 
-Real-world DevOps challenges: state migration, dependency conflicts, legacy refactoring.
+## Table of Contents
 
-## Scenarios
+1.  [Overview](#overview)
+2.  [Scenarios (Legacy)](#scenarios-legacy)
+
+---
+
+## 1. Overview
+This archived module contains historical real-world DevOps challenges that cover critical aspects such as state migration, dependency conflicts, and legacy system refactoring. While the core concepts remain relevant, the updated module provides a more focused and current approach to these challenges.
+
+## 2. Scenarios (Legacy)
 
 ### 01 - Terraform State Migration
-**Problem:** Import existing AWS resources into Terraform management  
-**Skills:** `terraform import`, `terraform state mv`, state surgery  
-**Time:** 45 minutes
+**Description:** Focuses on the process of importing existing AWS resources into Terraform management.  
+**Skills Covered:** `terraform import`, `terraform state mv`, advanced state manipulation techniques.
 
 ### 02 - Dependency Conflicts
-**Problem:** Resolve conflicting Python sub-dependencies  
-**Skills:** Poetry, pip-tools, dependency resolution  
-**Time:** 30 minutes
+**Description:** Addresses the resolution of conflicting Python sub-dependencies within complex projects.  
+**Skills Covered:** Dependency management tools (e.g., Poetry, pip-tools), strategies for resolving dependency trees.
 
 ### 03 - Legacy Refactor
-**Problem:** Incrementally refactor unmaintainable Bash to Python  
-**Skills:** Strangler pattern, test-first refactoring  
-**Time:** 60 minutes
-
-## Why This Module
-
-Senior DevOps is 80% brownfield. Teaches:
-- Working with existing infrastructure
-- Managing technical debt
-- Incremental improvement strategies
-- Trade-offs in refactoring decisions
-
-## Prerequisites
-
-- Module A (fundamentals)
-- Module C (full project)
-- Terraform and Python packaging familiarity
+**Description:** Demonstrates the incremental refactoring of unmaintainable Bash scripts into more robust Python solutions.  
+**Skills Covered:** Strangler pattern implementation, test-first refactoring methodologies.
