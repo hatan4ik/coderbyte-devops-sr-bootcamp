@@ -1,6 +1,6 @@
 # Module F: Brownfield Scenarios (ARCHIVED)
 
-> **Important Notice:** The canonical content for brownfield and state refactoring scenarios has been migrated. Please refer to [Module F: State Refactoring](./F_state_refactoring/) for current and updated drills focusing on AWS-specific `terraform import` and `terraform state mv` operations. This module is retained solely for historical reference and legacy scenarios; its content should be considered optional reading.
+> **Important Notice:** The canonical content for brownfield and state refactoring scenarios has been migrated. Please refer to [Module G: State Refactoring](../G_state_refactoring/) for current and updated drills focusing on AWS-specific `terraform import` and `terraform state mv` operations. This module is retained solely for historical reference and legacy scenarios; its content should be considered optional reading.
 
 ## Table of Contents
 

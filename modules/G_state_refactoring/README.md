@@ -1,4 +1,4 @@
-# Module F – Terraform State Refactoring (Advanced Brownfield Skills)
+# Module G – Terraform State Refactoring (Advanced Brownfield Skills)
 
 This module provides critical hands-on practice in advanced Terraform state management, a cornerstone skill for senior DevOps and SRE professionals operating in complex, brownfield environments. It focuses on safely importing existing cloud resources and meticulously reshaping Terraform state addresses without incurring service disruption or resource recreation, reflecting real-world operational challenges.
 
