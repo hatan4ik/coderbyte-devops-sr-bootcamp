@@ -452,7 +452,7 @@ spec:
           periodSeconds: 10
         readinessProbe:
           httpGet:
-            path: /ready
+            path: /health
             port: 8000
           initialDelaySeconds: 5
           periodSeconds: 5
@@ -1281,3 +1281,177 @@ Before you're ready:
 - **Problem:** Drift and orphaned resources.
   **Solution:** ArgoCD app with auto-prune/auto-heal; Kustomize overlays; appproject RBAC.
   **Test:** Delete live resource; Argo reconciles; unauthorized app path is denied.
+
+---
+
+## 🏗️ Engineering Standards & Patterns (FAANG-Grade)
+
+The exercises in this repository have been upgraded to meet production-grade standards typical of FAANG (Facebook, Amazon, Apple, Netflix, Google) environments. Below are the core patterns and principles applied throughout the codebase.
+
+### 1. Immutability
+```python
+@dataclass(frozen=True)
+class LogEntry:
+    line_number: int
+    raw_line: str
+    level: Optional[LogLevel] = None
+```
+
+### 2. Protocol-Based Interfaces
+```python
+class HealthCheck(Protocol):
+    def check(self) -> ResourceMetric: ...
+    def get_threshold(self) -> Threshold: ...
+```
+
+**When NOT to Use:**
+- Single implementation (no polymorphism needed)
+- Small scripts (<200 lines)
+- Rapid prototyping phase
+- Adds abstraction overhead
+
+### 3. Streaming/Iterator Pattern
+```python
+def _stream_entries(self, filepath: Path) -> Iterator[LogEntry]:
+    with filepath.open("r", buffering=self.buffer_size) as f:
+        for line_number, line in enumerate(f, start=1):
+            yield LogEntry.parse(line_number, line)
+```
+
+**When NOT to Use:**
+- Small files (<10MB) - overhead not worth it
+- Need random access to data
+- Memory is abundant and speed is critical
+
+### 4. Structured Logging
+```python
+logger.info("parsing_completed",
+           total_lines=stats.total_lines,
+           errors=len(stats.errors))
+```
+
+### 5. Metrics/Observability
+```python
+CPU_USAGE = Gauge("system_cpu_usage_percent", "CPU usage percentage")
+ALERTS_TRIGGERED = Counter("system_alerts_total", "Total alerts", ["alert_type"])
+```
+
+**When NOT to Use:**
+- Simple scripts run manually
+- Prototypes and experiments
+- Adds dependencies and complexity
+- Overkill for non-production code
+
+### 6. Error Handling
+```bash
+set -euo pipefail
+trap 'error_exit "Script failed at line $LINENO" 1' ERR
+```
+
+**When NOT to Use:**
+- Interactive scripts where failures are expected
+- Scripts that need to continue after errors
+- Simple one-liners
+
+### 7. Retry with Backoff
+```bash
+while [[ $attempt -le $MAX_RETRIES ]]; do
+    if check_http "$url"; then
+        return 0
+    fi
+    sleep "$RETRY_DELAY"
+    ((attempt++))
+done
+```
+
+**When NOT to Use:**
+- Non-idempotent operations (writes, deletes)
+- Time-sensitive operations with strict SLAs
+- Internal services with predictable behavior
+- Adds latency and complexity
+
+### 8. Multiple Output Formats
+```python
+if output_json:
+    print(json.dumps(stats.to_dict(), indent=2))
+elif output_metrics:
+    print(generate_latest().decode("utf-8"))
+else:
+    print(LogReporter.generate_report(stats))
+```
+
+### 🎓 Key Principles
+
+#### **1. Type Safety**
+- Full type hints in Python
+- Protocols for interfaces
+- Enums for constants
+- Frozen dataclasses for immutability
+
+#### **2. Observability**
+- Structured logging (JSON)
+- Prometheus metrics
+- Distributed tracing ready
+- Multiple output formats
+
+#### **3. Resilience**
+- Retry with exponential backoff
+- Timeout handling
+- Graceful degradation
+- Proper error codes
+
+#### **4. Performance**
+- Streaming I/O (O(1) memory)
+- LRU caching
+- Buffered I/O
+- Lazy evaluation
+
+#### **5. Security**
+- Input validation
+- Least privilege
+- Encryption everywhere
+- Audit logging
+
+#### **6. Testability**
+- Dependency injection
+- Protocol interfaces
+- Pure functions
+- Mock-friendly design
+
+#### **7. Maintainability**
+- DRY principle
+- Single responsibility
+- Clear naming
+- Comprehensive docs
+
+
+### ⚖️ Trade-offs & When *Not* to Use These Patterns
+- **Result monads**: Add ceremony; prefer simple `try/except` in small scripts or when exceptions are clearer.
+- **Circuit breakers**: Add state and complexity—skip for short-lived CLIs or idempotent batch jobs that should fail fast.
+- **Retries with backoff**: Risk duplicating side effects; only use when calls are idempotent and downstream documents retry safety.
+- **Streaming I/O**: Cuts peak memory but is slower for small files; use batch reads when data fits in memory and latency matters most.
+- **Structured logging**: More CPU/I/O; plain `print` is fine for one-off scripts without central ingestion.
+- **Prometheus metrics**: Useful for daemons, not for short-running CLIs that exit quickly.
+- **Async/uvloop**: Higher concurrency with added cognitive load—stick to sync when a single I/O source dominates.
+- **Immutability (frozen dataclasses)**: Safer but can create extra allocations; avoid in tight loops that mutate frequently.
+- **Protocol-based typing**: Helpful in larger systems; overkill for tiny modules where duck typing is clearer.
+- **LRU caching**: Saves latency on repeat lookups but risks stale data/unbounded growth—disable when inputs are unbounded or freshness trumps speed.
+
+
+### 📈 Performance & Quality Improvements
+
+Benchmarks are reproducible via `python benchmarking/run_benchmarks.py --format markdown --log-lines 1000000`.
+
+```
+Benchmark        Dataset         Runtime (s)   Max RSS (MB)
+---------------  --------------  ------------  -------------
+log_parser_base  1000000 lines   4.626         159.87
+log_parser_faang 1000000 lines   14.922        74.6
+```
+
+**Takeaways**
+- Streaming parser reduces peak memory by ~2.1x on large datasets.
+- Structured logging/validation adds CPU overhead (~3.2x slower in this run).
+- Re-run the harness for your hardware and workload; tune patterns based on whether memory safety or raw throughput is the constraint.
+
+```

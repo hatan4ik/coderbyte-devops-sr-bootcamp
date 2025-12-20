@@ -1,86 +1,148 @@
 package main
 
 import (
+	"context"
+	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"sync"
 	"time"
+
+	"golang.org/x/sync/errgroup"
+	"golang.org/x/time/rate"
 )
 
 type Result struct {
-	URL        string
-	StatusCode int
-	Size       int64
-	Duration   time.Duration
-	Error      error
+	URL        string        `json:"url"`
+	StatusCode int           `json:"status_code"`
+	Size       int64         `json:"size"`
+	Duration   time.Duration `json:"duration_ms"`
+	Error      string        `json:"error,omitempty"`
 }
 
-func crawlURL(url string, results chan<- Result, wg *sync.WaitGroup) {
-	defer wg.Done()
-	
-	start := time.Now()
-	
-	client := &http.Client{
-		Timeout: 10 * time.Second,
+type Crawler struct {
+	client  *http.Client
+	limiter *rate.Limiter
+	mu      sync.Mutex
+	results []Result
+}
+
+func NewCrawler(rps int) *Crawler {
+	return &Crawler{
+		client: &http.Client{
+			Timeout: 10 * time.Second,
+			Transport: &http.Transport{
+				MaxIdleConns:        100,
+				MaxIdleConnsPerHost: 10,
+				IdleConnTimeout:     90 * time.Second,
+			},
+		},
+		limiter: rate.NewLimiter(rate.Limit(rps), rps),
+		results: make([]Result, 0),
 	}
-	
-	resp, err := client.Get(url)
+}
+
+func (c *Crawler) crawlURL(ctx context.Context, url string) error {
+	if err := c.limiter.Wait(ctx); err != nil {
+		return err
+	}
+
+	start := time.Now()
+
+	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
 	if err != nil {
-		results <- Result{URL: url, Error: err, Duration: time.Since(start)}
-		return
+		c.addResult(Result{URL: url, Error: err.Error(), Duration: time.Since(start)})
+		return err
+	}
+
+	resp, err := c.client.Do(req)
+	if err != nil {
+		c.addResult(Result{URL: url, Error: err.Error(), Duration: time.Since(start)})
+		return err
 	}
 	defer resp.Body.Close()
-	
+
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		results <- Result{URL: url, StatusCode: resp.StatusCode, Error: err, Duration: time.Since(start)}
-		return
+		c.addResult(Result{URL: url, StatusCode: resp.StatusCode, Error: err.Error(), Duration: time.Since(start)})
+		return err
 	}
-	
-	results <- Result{
+
+	c.addResult(Result{
 		URL:        url,
 		StatusCode: resp.StatusCode,
 		Size:       int64(len(body)),
 		Duration:   time.Since(start),
+	})
+
+	return nil
+}
+
+func (c *Crawler) addResult(r Result) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.results = append(c.results, r)
+}
+
+func (c *Crawler) Crawl(ctx context.Context, urls []string) error {
+	g, ctx := errgroup.WithContext(ctx)
+
+	for _, url := range urls {
+		url := url
+		g.Go(func() error {
+			return c.crawlURL(ctx, url)
+		})
 	}
+
+	return g.Wait()
 }
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Println("Usage: go run concurrent_crawler_05.go <url1> [url2] [url3] ...")
+		fmt.Println("Usage: go run concurrent_crawler_faang.go <url1> [url2] ...")
 		os.Exit(1)
 	}
-	
+
 	urls := os.Args[1:]
-	results := make(chan Result, len(urls))
-	var wg sync.WaitGroup
-	
-	fmt.Printf("Crawling %d URLs concurrently...\n\n", len(urls))
+	crawler := NewCrawler(5) // 5 requests per second
+
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+
 	start := time.Now()
-	
-	// Start goroutines
-	for _, url := range urls {
-		wg.Add(1)
-		go crawlURL(url, results, &wg)
+	log.Printf("Crawling %d URLs with rate limiting...\n", len(urls))
+
+	if err := crawler.Crawl(ctx, urls); err != nil {
+		log.Printf("Crawl error: %v\n", err)
 	}
-	
-	// Wait for all goroutines to complete
-	go func() {
-		wg.Wait()
-		close(results)
-	}()
-	
-	// Collect results
-	for result := range results {
-		if result.Error != nil {
-			fmt.Printf("❌ %s: Error - %v (%.2fs)\n", result.URL, result.Error, result.Duration.Seconds())
-		} else {
-			fmt.Printf("✅ %s: %d - %d bytes (%.2fs)\n", 
-				result.URL, result.StatusCode, result.Size, result.Duration.Seconds())
+
+	elapsed := time.Since(start)
+
+	output := map[string]interface{}{
+		"total_urls":     len(urls),
+		"duration_ms":    elapsed.Milliseconds(),
+		"results":        crawler.results,
+		"success_count":  countSuccess(crawler.results),
+		"failure_count":  countFailure(crawler.results),
+	}
+
+	jsonOutput, _ := json.MarshalIndent(output, "", "  ")
+	fmt.Println(string(jsonOutput))
+}
+
+func countSuccess(results []Result) int {
+	count := 0
+	for _, r := range results {
+		if r.Error == "" && r.StatusCode >= 200 && r.StatusCode < 400 {
+			count++
 		}
 	}
-	
-	fmt.Printf("\nTotal time: %.2fs\n", time.Since(start).Seconds())
+	return count
+}
+
+func countFailure(results []Result) int {
+	return len(results) - countSuccess(results)
 }

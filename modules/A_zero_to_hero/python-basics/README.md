@@ -1,10 +1,7 @@
 # Python Basics Exercises
 
 This directory contains 12 Python exercises covering essential DevOps automation tasks.
-It also includes FAANG-grade variants designed to mirror common interview follow-ups
-(scalability, validation, observability, and production-grade error handling).
-
-See `FAANG_INTERVIEW_GUIDE.md` for the most common questions mapped to each exercise.
+All exercises have been upgraded to production-grade standards (FAANG-level) to ensure best practices in scalability, validation, and observability.
 
 ## Exercises
 
@@ -69,20 +66,7 @@ See `FAANG_INTERVIEW_GUIDE.md` for the most common questions mapped to each exer
     python config_parser_ini_12.py config.ini
     ```
 
-## FAANG Interview Track (Production-Grade Variants)
 
-1. **log_parser_faang.py** - Streaming parser, typed entries, structured logging
-2. **json_filter_faang.py** - Type-safe filtering with validation and result objects
-3. **system_health_faang.py** - Metrics, thresholds, alerts, and multiple outputs
-4. **file_word_count_faang.py** - Streaming word counts with summary stats
-5. **csv_parser_faang.py** - Streaming CSV analysis with numeric stats
-6. **api_client_faang.py** - Async client with retry, circuit breaker, and logging
-7. **process_monitor_faang.py** - Metrics, typed process info, JSON output
-8. **log_aggregator_faang.py** - Streaming aggregation with structured results
-9. **web_scraper_faang.py** - Async scraper with rate limiting and validation
-10. **concurrency_faang.py** - Async concurrency patterns with telemetry
-11. **docker_sdk_automation_faang.py** - Hardened Docker automation
-12. **config_parser_ini_faang.py** - Validated config parsing with env overrides
 
 ## Prerequisites
 
@@ -105,5 +89,5 @@ pip install psutil requests docker beautifulsoup4
 5. Explore Docker automation (11)
 
 Each script includes error handling and can be run independently. For interview prep,
-implement the baseline version first, then walk through the FAANG-grade variant and
-be ready to explain tradeoffs (complexity, memory, correctness, and observability).
+review the code to understand the production-grade patterns (streaming I/O, type safety,
+observability) and be ready to explain the design tradeoffs (complexity vs. correctness).
