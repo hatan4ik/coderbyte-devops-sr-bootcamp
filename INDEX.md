@@ -72,10 +72,13 @@ coderbyte-devops-sr-bootcamp/
 - [skills_mapping.md](modules/E_custom_plan/skills_mapping.md)
 - [checklist.md](modules/E_custom_plan/checklist.md)
 
-### Module F – State Refactoring (`modules/F_state_refactoring/`)
-- [README.md](modules/F_state_refactoring/README.md) – brownfield imports and state moves
-- Lab 1: [Import existing bucket](modules/F_state_refactoring/lab1-import-existing-bucket/README.md)
-- Lab 2: [State move into modules](modules/F_state_refactoring/lab2-move-module-refactor/README.md)
+### Module F – Brownfield Scenarios (Archived) (`modules/F_brownfield_scenarios/`)
+- [README.md](modules/F_brownfield_scenarios/README.md) – Legacy scenarios.
+
+### Module G – State Refactoring (`modules/G_state_refactoring/`)
+- [README.md](modules/G_state_refactoring/README.md) – brownfield imports and state moves
+- Lab 1: [Import existing bucket](modules/G_state_refactoring/lab1-import-existing-bucket/README.md)
+- Lab 2: [State move into modules](modules/G_state_refactoring/lab2-move-module-refactor/README.md)
 
 ### Practice Labs (`practice_examples/`)
 - Scripting: `bash-top-ips`, `python-concurrent-fetch`, `go-http-service`, `log-streamer`

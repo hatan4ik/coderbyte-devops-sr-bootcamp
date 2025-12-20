@@ -32,7 +32,7 @@ This repository supports both AWS and GCP with the following distribution:
 - **Module C (Full Project):** AWS primary (`modules/C_full_project/terraform` S3+DynamoDB backend). GCP porting is a separate workspace exercise.
 - **Practice Labs:** AWS labs are canonical; GCP lives only under `gcp-zero-to-hero/`.
 - **Mock Exams:** Default to AWS unless explicitly stated otherwise.
-- **Brownfield/State:** `modules/F_state_refactoring/` is the canonical path (AWS-only). `modules/F_brownfield_scenarios/` is archived/legacy for reference.
+- **Brownfield/State:** `modules/G_state_refactoring/` is the canonical path (AWS-only). `modules/F_brownfield_scenarios/` is archived/legacy for reference.
 
 ## Future Considerations
 - Cloud-agnostic abstractions (Crossplane, Pulumi)

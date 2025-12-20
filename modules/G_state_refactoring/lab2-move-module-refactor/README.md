@@ -10,7 +10,7 @@ Move resources from a flat layout into a module without recreating them.
 ## Steps
 1. **Create baseline state (v1-root)**
    ```bash
-   cd modules/F_state_refactoring/lab2-move-module-refactor/v1-root
+   cd modules/G_state_refactoring/lab2-move-module-refactor/v1-root
    terraform init -backend-config=../backend.hcl
    terraform apply -auto-approve   # creates bucket + log group under root addresses
    terraform state list            # aws_s3_bucket.app_state, aws_cloudwatch_log_group.app

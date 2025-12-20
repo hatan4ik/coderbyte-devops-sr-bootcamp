@@ -131,18 +131,21 @@ nav:
       - Overview: modules/C_full_project/README.md
       - Deployment Guide: modules/C_full_project/DEPLOY.md
     - Module D - Practice Challenges: modules/D_practice_challenges/README.md
-    - Module E - Custom Plan:
-      - Overview: modules/E_custom_plan/README.md
-      - Skills Mapping: modules/E_custom_plan/skills_mapping.md
-      - Checklist: modules/E_custom_plan/checklist.md
-      - Job Description: modules/E_custom_plan/job_description.md
-      - JD Plan Template: modules/E_custom_plan/jd_plan_template.md
-    - Module F - Brownfield Scenarios:
-      - Overview: modules/F_brownfield_scenarios/README.md
-      - Terraform State Migration: modules/F_brownfield_scenarios/01-terraform-state-migration/problem.md
-      - Dependency Conflicts: modules/F_brownfield_scenarios/02-dependency-conflicts/problem.md
-      - Legacy Refactor: modules/F_brownfield_scenarios/03-legacy-refactor/problem.md
-  
+      - Module E - Custom Plan:
+        - Overview: modules/E_custom_plan/README.md
+        - Skills Mapping: modules/E_custom_plan/skills_mapping.md
+        - Checklist: modules/E_custom_plan/checklist.md
+        - Job Description: modules/E_custom_plan/job_description.md
+        - JD Plan Template: modules/E_custom_plan/jd_plan_template.md
+      - Module F - Brownfield Scenarios (Archived):
+        - Overview: modules/F_brownfield_scenarios/README.md
+        - Terraform State Migration: modules/F_brownfield_scenarios/01-terraform-state-migration/problem.md
+        - Dependency Conflicts: modules/F_brownfield_scenarios/02-dependency-conflicts/problem.md
+        - Legacy Refactor: modules/F_brownfield_scenarios/03-legacy-refactor/problem.md
+      - Module G - State Refactoring:
+        - Overview: modules/G_state_refactoring/README.md
+        - Lab 1 - Import: modules/G_state_refactoring/lab1-import-existing-bucket/README.md
+        - Lab 2 - Move: modules/G_state_refactoring/lab2-move-module-refactor/README.md  
   - AWS Solutions Architect:
     - Overview: aws-solutions-architect/README.md
     - Complete Guide: aws-solutions-architect/AWS_SOLUTIONS_ARCHITECT_COMPLETE.md

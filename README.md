@@ -27,7 +27,7 @@ Enterprise training ground for senior DevOps/SRE/Platform engineers. Core module
 - [Security posture](SECURITY.md)
 - [Cloud strategy](CLOUD_STRATEGY.md)
 - [Full project guide](modules/C_full_project/README.md)
-- [Brownfield/state refactor (canonical)](modules/F_state_refactoring/README.md)
+- [State refactoring (canonical)](modules/G_state_refactoring/README.md)
 - [Legacy brownfield module (archived)](modules/F_brownfield_scenarios/README.md)
 - [Mock exam walkthrough (GitOps)](modules/B_mock_exam/exam_03/starter/README.md)
 - [Complete site map](SITE_MAP.md)
@@ -62,7 +62,8 @@ Enterprise training ground for senior DevOps/SRE/Platform engineers. Core module
 - **[Module C: Full Project (AWS)](modules/C_full_project/README.md)** — Production Python service, hardened Dockerfile, Kubernetes manifests, Terraform stack (S3 backend), CI/CD. Run locally: `make docker-build && make docker-run`; Deploy: `make k8s-deploy` | Infra: `make terraform-plan`
 - **[Module D: Practice Challenges](modules/D_practice_challenges/README.md)** — Standalone labs mirroring interview asks (log parsing, API clients, Dockerfile fixes, Terraform, K8s).
 - **[Module E: Custom Plan](modules/E_custom_plan/README.md)** — Skills mapping, gap analysis, and job-specific prep checklists.
-- **[Module F: State Refactoring](modules/F_state_refactoring/README.md)** — Brownfield Terraform imports and `terraform state mv` drills (AWS-only).
+- **[Module F: Brownfield Scenarios (Archived)](modules/F_brownfield_scenarios/README.md)** — Legacy scenarios for reference.
+- **[Module G: State Refactoring](modules/G_state_refactoring/README.md)** — Brownfield Terraform imports and `terraform state mv` drills (AWS-only).
 
 ## Quality Gates and Testing
 - Pre-commit: `pre-commit install` (black, ruff, yamllint, shellcheck, hadolint, terraform fmt/validate/tflint/tfsec, secret scans).

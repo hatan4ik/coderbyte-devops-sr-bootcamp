@@ -125,7 +125,7 @@ All code must pass:
 
 ```
 coderbyte-devops-sr-bootcamp/
-├── modules/              # Training modules A-E
+├── modules/              # Training modules A-G
 ├── aws-solutions-architect/  # AWS track
 ├── gcp-zero-to-hero/    # GCP track
 ├── board-problems/      # Role-specific challenges

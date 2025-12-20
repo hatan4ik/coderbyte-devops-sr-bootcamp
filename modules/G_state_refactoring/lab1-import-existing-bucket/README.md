@@ -10,7 +10,7 @@ Attach Terraform state to a pre-created S3 bucket and harden it without recreati
 ## Steps
 1. **Configure backend + variables**
    ```bash
-   cd modules/F_state_refactoring/lab1-import-existing-bucket
+   cd modules/G_state_refactoring/lab1-import-existing-bucket
    terraform init -backend-config=backend.hcl
    cp terraform.tfvars.example terraform.tfvars  # set bucket_name/owner/region
    ```

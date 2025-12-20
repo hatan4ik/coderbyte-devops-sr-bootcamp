@@ -89,16 +89,16 @@
 - [modules/E_custom_plan/job_description.md](modules/E_custom_plan/job_description.md)
 - [modules/E_custom_plan/jd_plan_template.md](modules/E_custom_plan/jd_plan_template.md)
 
-#### Module F - State Refactoring (Canonical)
-- [modules/F_state_refactoring/README.md](modules/F_state_refactoring/README.md)
-- [Import existing bucket](modules/F_state_refactoring/lab1-import-existing-bucket/README.md)
-- [State move into modules](modules/F_state_refactoring/lab2-move-module-refactor/README.md)
-
-#### Module F - Brownfield Scenarios (Archived)
-- [modules/F_brownfield_scenarios/README.md](modules/F_brownfield_scenarios/README.md) *(legacy; prefer F_state_refactoring for current labs)*
+### Module F - Brownfield Scenarios (Archived)
+- [modules/F_brownfield_scenarios/README.md](modules/F_brownfield_scenarios/README.md) *(legacy scenarios)*
 - [Terraform State Migration](modules/F_brownfield_scenarios/01-terraform-state-migration/problem.md)
 - [Dependency Conflicts](modules/F_brownfield_scenarios/02-dependency-conflicts/problem.md)
 - [Legacy Refactor](modules/F_brownfield_scenarios/03-legacy-refactor/problem.md)
+
+### Module G - State Refactoring
+- [modules/G_state_refactoring/README.md](modules/G_state_refactoring/README.md)
+- [Import existing bucket](modules/G_state_refactoring/lab1-import-existing-bucket/README.md)
+- [State move into modules](modules/G_state_refactoring/lab2-move-module-refactor/README.md)
 
 ### ☁️ AWS Solutions Architect
 

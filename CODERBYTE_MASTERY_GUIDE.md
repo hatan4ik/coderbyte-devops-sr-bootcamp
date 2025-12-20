@@ -232,7 +232,7 @@ terraform state show <resource>
 - Dynamic blocks
 - For_each and count
 - Data sources
-- **State Management (Brownfield IaC)**
+placeholder
   - `terraform state mv` - Moving resources without destruction
   - `terraform import` - Bringing existing resources under management
   - `terraform refresh` - Reconciling state with reality
