@@ -102,6 +102,8 @@ benchmarking/results/
 secrets.yml
 tmp/
 temp/
+*.tmp
+file.tmp
 
 # Snyk Security Extension
 .github/instructions/snyk_rules.instructions.md

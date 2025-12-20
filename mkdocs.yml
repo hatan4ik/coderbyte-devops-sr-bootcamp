@@ -82,10 +82,10 @@ nav:
   - Home: index.md
   
   - Getting Started:
-    - Production Guide: PRODUCTION_GUIDE.md
-    - Mastery Guide: CODERBYTE_MASTERY_GUIDE.md
+    - Production Guide: guides/PRODUCTION_GUIDE.md
+    - Mastery Guide: guides/CODERBYTE_MASTERY_GUIDE.md
     - Complete Index: index.md
-    - MkDocs Setup: MKDOCS_SETUP.md
+    - MkDocs Setup: guides/MKDOCS_SETUP.md
     - Quick Start: MKDOCS_QUICK_START.md
   
   - Training Modules:
@@ -298,12 +298,12 @@ nav:
     - Terraform VPC Peering: practice_examples/terraform-vpc-peering/README.md
   
   - Best Practices:
-    - Production Guide: PRODUCTION_GUIDE.md
-    - Security Baseline: SECURITY.md
+    - Production Guide: guides/PRODUCTION_GUIDE.md
+    - Security Baseline: guides/SECURITY.md
     - Contributing: CONTRIBUTING.md
     - Benchmarking: benchmarks/README.md
   
   - Reference:
-    - Complete Problems Guide: COMPLETE_PROBLEMS_GUIDE.md
-    - Implementation Summary: IMPLEMENTATION_SUMMARY.md
-    - Quorum Board: QUORUM_BOARD.md
+    - Complete Problems Guide: guides/COMPLETE_PROBLEMS_GUIDE.md
+    - Implementation Summary: guides/IMPLEMENTATION_SUMMARY.md
+    - Quorum Board: guides/QUORUM_BOARD.md

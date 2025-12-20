@@ -5,14 +5,14 @@ Enterprise training ground for senior DevOps/SRE/Platform engineers. Core module
 ## Cloud Strategy (Critical Update)
 - **Primary cloud: AWS.** Module C infrastructure, Module B Terraform tasks, and the practice VPC labs are all AWS-based with S3/DynamoDB backends and CloudWatch integrations.
 - **Secondary/porting track: GCP.** The [gcp-zero-to-hero/](gcp-zero-to-hero/README.md) path teaches translation and migration. Keep state/config separate; do not mix providers or backends within the same workspace.
-- **What changed:** The landing page, navigation, and Terraform guidance now anchor on AWS. See [Cloud Strategy](CLOUD_STRATEGY.md) for the decision record and migration guardrails.
+- **What changed:** The landing page, navigation, and Terraform guidance now anchor on AWS. See [Cloud Strategy](docs/guides/CLOUD_STRATEGY.md) for the decision record and migration guardrails.
 
 ## Use This Repository
-- Start with [Coderbyte Mastery Guide](CODERBYTE_MASTERY_GUIDE.md) for the zero-to-hero learning path.
+- Start with [Coderbyte Mastery Guide](docs/guides/CODERBYTE_MASTERY_GUIDE.md) for the zero-to-hero learning path.
 - Keep [Index](INDEX.md) open for deep links to modules, exams, and labs; [Site Map](SITE_MAP.md) for a full sitemap.
 - Follow module-level READMEs while you work; use [practice_examples/](practice_examples/README.md) for hands-on reps.
-- Review [Production Guide](PRODUCTION_GUIDE.md) and [Security](SECURITY.md) before submitting any assessment-quality work.
-- Cloud alignment and porting guardrails live in [Cloud Strategy](CLOUD_STRATEGY.md).
+- Review [Production Guide](docs/guides/PRODUCTION_GUIDE.md) and [Security](docs/guides/SECURITY.md) before submitting any assessment-quality work.
+- Cloud alignment and porting guardrails live in [Cloud Strategy](docs/guides/CLOUD_STRATEGY.md).
 - Dependency management: install once with `poetry install --sync`, then run tools via `poetry run ...`.
 
 ## Dependency Management (Poetry)
@@ -23,9 +23,9 @@ Enterprise training ground for senior DevOps/SRE/Platform engineers. Core module
 - Legacy `requirements.txt` files are maintained via export for environments that cannot run Poetry.
 
 ## Navigation Shortcuts
-- [Production standards](PRODUCTION_GUIDE.md)
-- [Security posture](SECURITY.md)
-- [Cloud strategy](CLOUD_STRATEGY.md)
+- [Production standards](docs/guides/PRODUCTION_GUIDE.md)
+- [Security posture](docs/guides/SECURITY.md)
+- [Cloud strategy](docs/guides/CLOUD_STRATEGY.md)
 - [Full project guide](modules/C_full_project/README.md)
 - [State refactoring (canonical)](modules/G_state_refactoring/README.md)
 - [Legacy brownfield module (archived)](modules/F_brownfield_scenarios/README.md)
@@ -33,7 +33,7 @@ Enterprise training ground for senior DevOps/SRE/Platform engineers. Core module
 - [Complete site map](SITE_MAP.md)
 
 ## Baseline Controls (production defaults)
-- Full baseline details: [Production Guide](PRODUCTION_GUIDE.md) and [Security](SECURITY.md)
+- Full baseline details: [Production Guide](docs/guides/PRODUCTION_GUIDE.md) and [Security](docs/guides/SECURITY.md)
 ### Security
 - Multi-stage Docker builds with non-root users ([modules/C_full_project/docker/Dockerfile](modules/C_full_project/docker/Dockerfile))
 - Pod security contexts with seccomp and dropped capabilities ([modules/C_full_project/k8s/deployment.yaml](modules/C_full_project/k8s/deployment.yaml))
